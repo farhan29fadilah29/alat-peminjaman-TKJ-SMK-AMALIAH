@@ -14,6 +14,87 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Mobile Friendly */
+@media (max-width: 1024px) {
+
+    #page-siswa,
+    #page-pengelola {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100% !important;
+        height: auto;
+    }
+
+    main {
+        padding: 16px !important;
+        margin-bottom: 70px;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    #reader {
+        min-height: 260px;
+    }
+}
+
+/* Bottom Navigation Mobile */
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .desktop-sidebar {
+        display: none !important;
+    }
+
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 65px;
+        background: #1e1b4b;
+        z-index: 999;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .mobile-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #c7d2fe;
+        font-size: 11px;
+        gap: 3px;
+    }
+
+    .mobile-nav i {
+        font-size: 18px;
+    }
+
+    .mobile-nav button.active {
+        color: white;
+    }
+    .mobile-welcome{
+        display:none;
+    }
+
+    @media(max-width:768px){
+
+        .mobile-welcome{
+            display:block;
+        }
+
+    }
+}
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col justify-between">
@@ -25,14 +106,14 @@
                     <i class="fa-solid fa-qrcode text-3xl"></i>
                 </div>
                 <h2 class="text-2xl font-extrabold tracking-tight heading-font">SILAB QR</h2>
-                <p class="text-xs text-slate-400 mt-1">Sistem Informasi Laboratorium & Inventaris - SMK Amaliah Ciawi</p>
+                <p class="text-xs text-slate-400 mt-1">Smart Laboratory & Inventory Management System - SMK Amaliah Ciawi</p>
                 
                 <div class="flex mt-6 bg-slate-950/60 p-1 rounded-xl border border-white/5">
                     <button onclick="toggleLoginTab('siswa')" id="tab-siswa" class="w-1/2 py-2 text-xs font-semibold rounded-lg transition-all bg-white/10 text-white shadow-sm">
-                        <i class="fa-solid fa-user-graduate mr-1.5"></i> Portal Siswa
+                        <i class="fa-solid fa-user-graduate mr-1.5"></i> STUDENT
                     </button>
                     <button onclick="toggleLoginTab('pengelola')" id="tab-pengelola" class="w-1/2 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-user-tie mr-1.5"></i> Staf Pengelola
+                        <i class="fa-solid fa-user-tie mr-1.5"></i> Management STAFF
                     </button>
                 </div>
             </div>
@@ -53,7 +134,7 @@
                     </div>
                 </div>
                 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 active:scale-[0.99]">
-                    Masuk Ke Portal Siswa <i class="fa-solid fa-arrow-right ml-1"></i>
+                    Login <i class="fa-solid fa-arrow-right ml-1"></i>
                 </button>
             </form>
 
@@ -73,7 +154,7 @@
                     </div>
                 </div>
                 <button type="submit" class="w-full bg-zinc-100 hover:bg-white text-zinc-950 font-bold py-3 rounded-xl transition shadow-xl active:scale-[0.99]">
-                    Otorisasi Pengelola <i class="fa-solid fa-shield-check ml-1"></i>
+                    Login <i class="fa-solid fa-shield-check ml-1"></i>
                 </button>
             </form>
         </div>
@@ -86,7 +167,7 @@
                     <div class="bg-gradient-to-tr from-indigo-500 to-blue-500 text-white p-2.5 rounded-xl text-center shadow-md"><i class="fa-solid fa-user-graduate text-sm"></i></div>
                     <div class="truncate">
                         <h4 class="text-white font-bold text-xs tracking-tight uppercase heading-font truncate" id="sidebar-siswa-nama">Nama Siswa</h4>
-                        <span class="text-[10px] text-indigo-400 block font-semibold uppercase tracking-wider">Akses Portal Siswa</span>
+                        <span class="text-[10px] text-indigo-400 block font-semibold uppercase tracking-wider">Siswa</span>
                     </div>
                 </div>
 
@@ -110,6 +191,16 @@
 
         <main class="flex-grow p-8 overflow-y-auto max-w-5xl mx-auto w-full">
             <div id="siswa-dashboard" class="space-y-6">
+
+                <!-- KHUSUS MOBILE -->
+                <div class="mobile-welcome hidden">
+                    <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-5 rounded-2xl text-white">
+                        <p class="text-xs opacity-80">Selamat Datang</p>
+                        <h2 id="mobile-siswa-name" class="text-xl font-bold">Siswa</h2>
+                        <p class="text-sm text-indigo-200">Portal Laboratorium</p>
+                    </div>
+                </div>
+            
                 <div class="border-b border-indigo-100 pb-4">
                     <h2 class="text-xl font-bold text-slate-900 heading-font">Ringkasan Aktivitas Anda</h2>
                     <p class="text-xs text-slate-400 mt-0.5">Informasi instan mengenai sirkulasi barang laboratorium dan buku yang Anda bawa.</p>
@@ -162,8 +253,8 @@
                             <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider"><i class="fa-solid fa-camera mr-1.5 text-indigo-500"></i>Sensor Lensa</h3>
                             <span id="camera-status-badge" class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 border border-slate-200">Kamera Off</span>
                         </div>
-                        <div class="w-full bg-indigo-950 rounded-xl overflow-hidden relative flex items-center justify-center aspect-video shadow-inner">
-                            <div id="reader" class="w-full overflow-hidden rounded-xl"></div>
+                        <div class="w-full bg-indigo-950 rounded-xl overflow-hidden relative flex items-center justify-center shadow-inner scanner-box">
+                        <div id="reader" class="w-full overflow-hidden rounded-xl"></div>
                             <div id="qr-scan-notif" class="absolute top-3 left-3 right-3 z-20 opacity-0 translate-y-1 transition-all duration-300 pointer-events-none">
                                 <div class="bg-indigo-500/95 text-white text-[11px] font-extrabold rounded-xl px-4 py-2 border border-indigo-200/30 shadow-md text-center">
                                     ✅ QR TERBACA!
@@ -171,10 +262,26 @@
                                 </div>
 
                             </div>
-                            <div id="scanner-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-indigo-950/95 z-10">
-                                <i class="fa-solid fa-qrcode text-xl text-indigo-400 animate-pulse mb-2"></i>
-                                <p class="text-xs text-slate-200 font-bold">Kamera Belum Aktif</p>
+                            <div id="scanner-placeholder"
+                            class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-indigo-950 z-10">
+
+                            <div class="w-20 h-20 rounded-2xl bg-indigo-500/20 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-camera text-3xl text-indigo-300"></i>
                             </div>
+
+                            <h3 class="text-white font-bold text-lg">
+                                Kamera Belum Aktif
+                            </h3>
+
+                            <p class="text-indigo-200 text-sm mt-2 max-w-xs">
+                                Tekan tombol <b>Aktifkan</b> untuk mulai memindai QR Code alat laboratorium.
+                            </p>
+
+                            <div class="mt-4 text-xs text-indigo-300 flex items-center gap-2">
+                                <i class="fa-solid fa-qrcode"></i>
+                                Siap untuk scan QR Code
+                            </div>
+
                         </div>
 
                         <div class="mt-4 flex gap-2">
@@ -378,12 +485,12 @@
     </div>
 
     <footer class="bg-white border-t border-slate-200 py-3 text-center text-[11px] text-slate-400 font-medium z-40">
-        &copy; 2026 Perancangan Sistem Informasi Peminjaman - Farhan Fadilah Maulana (SMK Amaliah Ciawi).
+        &copy; 2026 Perancangan Sistem Informasi Peminjaman - (SMK Amaliah Ciawi).
     </footer>
 
     <script>
         let dbTools = JSON.parse(localStorage.getItem('dbTools')) || [
-            { id: "BUKU-01", name: "Buku Paket Bahasa Inggris" },
+            { id: "PR-01", name: "PC Rakit" },
             { id: "LAB-MIC-01", name: "Mikroskop Digital" },
             { id: "LAB-PHM-02", name: "PH Meter Portabel" }
         ];
@@ -477,6 +584,7 @@
             currentRole = "siswa";
 
             document.getElementById('sidebar-siswa-nama').innerText = nama;
+            
             document.getElementById('borrower-name').value = nama;
 
             document.getElementById('auth-container').classList.add('hidden');
@@ -578,21 +686,33 @@
 
 
         function stopScanner() {
-            const badge = document.getElementById('camera-status-badge');
-            if (badge) {
-                badge.innerText = "Kamera Off";
-                badge.className = "inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-500 border border-slate-200";
-            }
+    const badge = document.getElementById('camera-status-badge');
 
-            const placeholder = document.getElementById('scanner-placeholder');
-            if (placeholder) placeholder.classList.remove('hidden');
+    if (badge) {
+        badge.innerText = "Kamera Off";
+        badge.className =
+            "inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-500 border border-slate-200";
+    }
 
-            if (html5QrCode && html5QrCode.isScanning) {
-                html5QrCode.stop().then(() => {
-                    html5QrCode.clear();
-                }).catch(() => {});
-            }
-        }
+    // Tampilkan kembali tampilan awal
+    document.getElementById('scanner-placeholder').classList.remove('hidden');
+
+    if (html5QrCode) {
+        html5QrCode.stop()
+            .then(() => {
+                html5QrCode.clear();
+
+                // Bersihkan area scanner
+                document.getElementById("reader").innerHTML = "";
+
+                html5QrCode = null;
+            })
+            .catch(() => {
+                document.getElementById("reader").innerHTML = "";
+                html5QrCode = null;
+            });
+    }
+    }
 
         function renderSiswaLogs() {
             const tableBody = document.getElementById('siswa-log-table-body');
@@ -845,6 +965,7 @@
                 document.body.removeChild(printArea);
             }, 300);
         }
+
 
         renderAdminDashboard();
     </script>
